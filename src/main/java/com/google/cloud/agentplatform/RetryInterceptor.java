@@ -46,8 +46,7 @@ class RetryInterceptor implements Interceptor {
           500, // Internal server error.
           502, // Bad gateway.
           503, // Service unavailable.
-          504, // Gateway timeout
-          529 // Overloaded.
+          504 // Gateway timeout
           );
 
   // How often a backoff sleep checks whether the call was canceled.

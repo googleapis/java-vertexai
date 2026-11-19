@@ -8,7 +8,7 @@ com.google.cloud.agentplatform package.
 > to access GenAI features. See
 > [the migration guide](https://cloud.google.com/vertex-ai/generative-ai/docs/deprecations/genai-vertexai-sdk#java)
 > for details.
-> Vertex AI is now Gemini platform.
+> Vertex AI is now the Gemini Enterprise Agent Platform.
 
 Java idiomatic SDK for [Vertex AI][product-docs].
 
