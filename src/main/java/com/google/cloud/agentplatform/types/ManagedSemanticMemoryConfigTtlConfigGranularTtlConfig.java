@@ -35,7 +35,10 @@ public abstract class ManagedSemanticMemoryConfigTtlConfigGranularTtlConfig
   @JsonProperty("createTtl")
   public abstract Optional<String> createTtl();
 
-  /** Optional. The TTL duration for memories generated via GenerateMemories. */
+  /**
+   * Optional. The TTL duration for memories newly generated via GenerateMemories
+   * (GenerateMemoriesResponse.GeneratedMemory.Action.CREATED).
+   */
   @JsonProperty("generateCreatedTtl")
   public abstract Optional<String> generateCreatedTtl();
 
@@ -89,8 +92,8 @@ public abstract class ManagedSemanticMemoryConfigTtlConfigGranularTtlConfig
     /**
      * Setter for generateCreatedTtl.
      *
-     * <p>generateCreatedTtl: Optional. The TTL duration for memories generated via
-     * GenerateMemories.
+     * <p>generateCreatedTtl: Optional. The TTL duration for memories newly generated via
+     * GenerateMemories (GenerateMemoriesResponse.GeneratedMemory.Action.CREATED).
      */
     @JsonProperty("generateCreatedTtl")
     public abstract Builder generateCreatedTtl(String generateCreatedTtl);

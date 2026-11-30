@@ -448,6 +448,13 @@ public final class MemoryBanks {
           Common.getValueByPath(fromObject, new String[] {"encryptionSpec"}));
     }
 
+    if (Common.getValueByPath(fromObject, new String[] {"labels"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"labels"},
+          Common.getValueByPath(fromObject, new String[] {"labels"}));
+    }
+
     return toObject;
   }
 
