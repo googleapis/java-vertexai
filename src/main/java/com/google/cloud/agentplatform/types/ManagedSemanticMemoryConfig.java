@@ -34,30 +34,33 @@ import java.util.Optional;
 @AutoValue
 @JsonDeserialize(builder = ManagedSemanticMemoryConfig.Builder.class)
 public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
-  /** Represents configuration for LLMs calls. */
+  /** Optional. Represents configuration for LLMs calls. */
   @JsonProperty("generationConfig")
   public abstract Optional<ManagedSemanticMemoryConfigGenerationConfig> generationConfig();
 
-  /** Configuration for how to perform similarity search on memories. */
+  /**
+   * Optional. Configuration for how to perform similarity search on memories. If not set, Memory
+   * Bank will use the default embedding model `text-embedding-005`.
+   */
   @JsonProperty("similaritySearchConfig")
   public abstract Optional<ManagedSemanticMemoryConfigSimilaritySearchConfig>
       similaritySearchConfig();
 
   /**
-   * Configuration for how to customize Memory Bank behavior for a particular scope for unstructured
-   * memories.
+   * Optional. Configuration for how to customize Memory Bank behavior for a particular scope for
+   * unstructured memories.
    */
   @JsonProperty("unstructuredMemoryConfigs")
   public abstract Optional<List<MemoryBankCustomizationConfig>> unstructuredMemoryConfigs();
 
-  /** Configuration for organizing structured memories for a particular scope. */
+  /** Optional. Configuration for organizing structured memories for a particular scope. */
   @JsonProperty("structuredMemoryConfigs")
   public abstract Optional<List<StructuredMemoryConfig>> structuredMemoryConfigs();
 
   /**
-   * Configuration for automatic TTL ('time-to-live') of the memories in the Memory Bank. If not
-   * set, TTL will not be applied automatically. The TTL can be explicitly set by modifying the
-   * `expire_time` of each Memory resource.
+   * Optional. Configuration for automatic TTL ("time-to-live") of the memories in the Memory Bank.
+   * If not set, TTL will not be applied automatically. The TTL can be explicitly set by modifying
+   * the `expire_time` of each Memory resource.
    */
   @JsonProperty("ttlConfig")
   public abstract Optional<ManagedSemanticMemoryConfigTtlConfig> ttlConfig();
@@ -87,7 +90,7 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for generationConfig.
      *
-     * <p>generationConfig: Represents configuration for LLMs calls.
+     * <p>generationConfig: Optional. Represents configuration for LLMs calls.
      */
     @JsonProperty("generationConfig")
     public abstract Builder generationConfig(
@@ -96,7 +99,7 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for generationConfig builder.
      *
-     * <p>generationConfig: Represents configuration for LLMs calls.
+     * <p>generationConfig: Optional. Represents configuration for LLMs calls.
      */
     @CanIgnoreReturnValue
     public Builder generationConfig(
@@ -118,7 +121,8 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for similaritySearchConfig.
      *
-     * <p>similaritySearchConfig: Configuration for how to perform similarity search on memories.
+     * <p>similaritySearchConfig: Optional. Configuration for how to perform similarity search on
+     * memories. If not set, Memory Bank will use the default embedding model `text-embedding-005`.
      */
     @JsonProperty("similaritySearchConfig")
     public abstract Builder similaritySearchConfig(
@@ -127,7 +131,8 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for similaritySearchConfig builder.
      *
-     * <p>similaritySearchConfig: Configuration for how to perform similarity search on memories.
+     * <p>similaritySearchConfig: Optional. Configuration for how to perform similarity search on
+     * memories. If not set, Memory Bank will use the default embedding model `text-embedding-005`.
      */
     @CanIgnoreReturnValue
     public Builder similaritySearchConfig(
@@ -149,8 +154,8 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for unstructuredMemoryConfigs.
      *
-     * <p>unstructuredMemoryConfigs: Configuration for how to customize Memory Bank behavior for a
-     * particular scope for unstructured memories.
+     * <p>unstructuredMemoryConfigs: Optional. Configuration for how to customize Memory Bank
+     * behavior for a particular scope for unstructured memories.
      */
     @JsonProperty("unstructuredMemoryConfigs")
     public abstract Builder unstructuredMemoryConfigs(
@@ -159,8 +164,8 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for unstructuredMemoryConfigs.
      *
-     * <p>unstructuredMemoryConfigs: Configuration for how to customize Memory Bank behavior for a
-     * particular scope for unstructured memories.
+     * <p>unstructuredMemoryConfigs: Optional. Configuration for how to customize Memory Bank
+     * behavior for a particular scope for unstructured memories.
      */
     @CanIgnoreReturnValue
     public Builder unstructuredMemoryConfigs(
@@ -171,8 +176,8 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for unstructuredMemoryConfigs builder.
      *
-     * <p>unstructuredMemoryConfigs: Configuration for how to customize Memory Bank behavior for a
-     * particular scope for unstructured memories.
+     * <p>unstructuredMemoryConfigs: Optional. Configuration for how to customize Memory Bank
+     * behavior for a particular scope for unstructured memories.
      */
     @CanIgnoreReturnValue
     public Builder unstructuredMemoryConfigs(
@@ -197,8 +202,8 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for structuredMemoryConfigs.
      *
-     * <p>structuredMemoryConfigs: Configuration for organizing structured memories for a particular
-     * scope.
+     * <p>structuredMemoryConfigs: Optional. Configuration for organizing structured memories for a
+     * particular scope.
      */
     @JsonProperty("structuredMemoryConfigs")
     public abstract Builder structuredMemoryConfigs(
@@ -207,8 +212,8 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for structuredMemoryConfigs.
      *
-     * <p>structuredMemoryConfigs: Configuration for organizing structured memories for a particular
-     * scope.
+     * <p>structuredMemoryConfigs: Optional. Configuration for organizing structured memories for a
+     * particular scope.
      */
     @CanIgnoreReturnValue
     public Builder structuredMemoryConfigs(StructuredMemoryConfig... structuredMemoryConfigs) {
@@ -218,8 +223,8 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for structuredMemoryConfigs builder.
      *
-     * <p>structuredMemoryConfigs: Configuration for organizing structured memories for a particular
-     * scope.
+     * <p>structuredMemoryConfigs: Optional. Configuration for organizing structured memories for a
+     * particular scope.
      */
     @CanIgnoreReturnValue
     public Builder structuredMemoryConfigs(
@@ -244,9 +249,9 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for ttlConfig.
      *
-     * <p>ttlConfig: Configuration for automatic TTL ('time-to-live') of the memories in the Memory
-     * Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly set by
-     * modifying the `expire_time` of each Memory resource.
+     * <p>ttlConfig: Optional. Configuration for automatic TTL ("time-to-live") of the memories in
+     * the Memory Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly
+     * set by modifying the `expire_time` of each Memory resource.
      */
     @JsonProperty("ttlConfig")
     public abstract Builder ttlConfig(ManagedSemanticMemoryConfigTtlConfig ttlConfig);
@@ -254,9 +259,9 @@ public abstract class ManagedSemanticMemoryConfig extends JsonSerializable {
     /**
      * Setter for ttlConfig builder.
      *
-     * <p>ttlConfig: Configuration for automatic TTL ('time-to-live') of the memories in the Memory
-     * Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly set by
-     * modifying the `expire_time` of each Memory resource.
+     * <p>ttlConfig: Optional. Configuration for automatic TTL ("time-to-live") of the memories in
+     * the Memory Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly
+     * set by modifying the `expire_time` of each Memory resource.
      */
     @CanIgnoreReturnValue
     public Builder ttlConfig(ManagedSemanticMemoryConfigTtlConfig.Builder ttlConfigBuilder) {

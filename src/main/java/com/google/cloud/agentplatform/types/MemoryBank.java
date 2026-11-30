@@ -25,6 +25,7 @@ import com.google.auto.value.AutoValue;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.time.Instant;
+import java.util.Map;
 import java.util.Optional;
 
 /** A memory bank. */
@@ -32,41 +33,47 @@ import java.util.Optional;
 @JsonDeserialize(builder = MemoryBank.Builder.class)
 public abstract class MemoryBank extends JsonSerializable {
   /**
-   * Required. Represents the ID of the schema. Must be 1-63 characters, start with a lowercase
-   * letter, and consist of lowercase letters, numbers, and hyphens.
+   * Identifier. The resource name of the Memory Bank. Format:
+   * `projects/{project}/locations/{location}/memoryBanks/{memory_bank}`
    */
   @JsonProperty("name")
   public abstract Optional<String> name();
 
   /**
-   * Represents the configuration for managed memories in Memory Bank. If not set, then the default
+   * Optional. The configuration for managed memories in Memory Bank. If not set, then the default
    * configuration will be used.
    */
   @JsonProperty("managedSemanticMemoryConfig")
   public abstract Optional<ManagedSemanticMemoryConfig> managedSemanticMemoryConfig();
 
-  /** Represents the display name of the Memory Bank. */
+  /** Optional. The display name of the Memory Bank. */
   @JsonProperty("displayName")
   public abstract Optional<String> displayName();
 
-  /** Represents the description of the Memory Bank. */
+  /** Optional. The description of the Memory Bank. */
   @JsonProperty("description")
   public abstract Optional<String> description();
 
-  /** Timestamp when this Memory Bank was created. */
+  /** Output only. The timestamp when this Memory Bank was created. */
   @JsonProperty("createTime")
   public abstract Optional<Instant> createTime();
 
-  /** Timestamp when this Memory Bank was most recently updated. */
+  /** Output only. The timestamp when this Memory Bank was most recently updated. */
   @JsonProperty("updateTime")
   public abstract Optional<Instant> updateTime();
 
   /**
-   * Customer-managed encryption key spec for a Memory Bank. If set, this Memory Bank and all
-   * sub-resources of this Memory Bank will be secured by this key.
+   * Optional. Customer-managed encryption key spec for a MemoryBank. If set, this MemoryBank and
+   * all sub-resources of this MemoryBank will be secured by this key.
    */
   @JsonProperty("encryptionSpec")
   public abstract Optional<EncryptionSpec> encryptionSpec();
+
+  /**
+   * Optional. Labels for the Memory Bank. These labels are not propagated to billing usage records.
+   */
+  @JsonProperty("labels")
+  public abstract Optional<Map<String, String>> labels();
 
   /** Instantiates a builder for MemoryBank. */
   @ExcludeFromGeneratedCoverageReport
@@ -89,8 +96,8 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for name.
      *
-     * <p>name: Required. Represents the ID of the schema. Must be 1-63 characters, start with a
-     * lowercase letter, and consist of lowercase letters, numbers, and hyphens.
+     * <p>name: Identifier. The resource name of the Memory Bank. Format:
+     * `projects/{project}/locations/{location}/memoryBanks/{memory_bank}`
      */
     @JsonProperty("name")
     public abstract Builder name(String name);
@@ -108,7 +115,7 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for managedSemanticMemoryConfig.
      *
-     * <p>managedSemanticMemoryConfig: Represents the configuration for managed memories in Memory
+     * <p>managedSemanticMemoryConfig: Optional. The configuration for managed memories in Memory
      * Bank. If not set, then the default configuration will be used.
      */
     @JsonProperty("managedSemanticMemoryConfig")
@@ -118,7 +125,7 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for managedSemanticMemoryConfig builder.
      *
-     * <p>managedSemanticMemoryConfig: Represents the configuration for managed memories in Memory
+     * <p>managedSemanticMemoryConfig: Optional. The configuration for managed memories in Memory
      * Bank. If not set, then the default configuration will be used.
      */
     @CanIgnoreReturnValue
@@ -141,7 +148,7 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for displayName.
      *
-     * <p>displayName: Represents the display name of the Memory Bank.
+     * <p>displayName: Optional. The display name of the Memory Bank.
      */
     @JsonProperty("displayName")
     public abstract Builder displayName(String displayName);
@@ -159,7 +166,7 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for description.
      *
-     * <p>description: Represents the description of the Memory Bank.
+     * <p>description: Optional. The description of the Memory Bank.
      */
     @JsonProperty("description")
     public abstract Builder description(String description);
@@ -177,7 +184,7 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for createTime.
      *
-     * <p>createTime: Timestamp when this Memory Bank was created.
+     * <p>createTime: Output only. The timestamp when this Memory Bank was created.
      */
     @JsonProperty("createTime")
     public abstract Builder createTime(Instant createTime);
@@ -195,7 +202,7 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for updateTime.
      *
-     * <p>updateTime: Timestamp when this Memory Bank was most recently updated.
+     * <p>updateTime: Output only. The timestamp when this Memory Bank was most recently updated.
      */
     @JsonProperty("updateTime")
     public abstract Builder updateTime(Instant updateTime);
@@ -213,8 +220,8 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for encryptionSpec.
      *
-     * <p>encryptionSpec: Customer-managed encryption key spec for a Memory Bank. If set, this
-     * Memory Bank and all sub-resources of this Memory Bank will be secured by this key.
+     * <p>encryptionSpec: Optional. Customer-managed encryption key spec for a MemoryBank. If set,
+     * this MemoryBank and all sub-resources of this MemoryBank will be secured by this key.
      */
     @JsonProperty("encryptionSpec")
     public abstract Builder encryptionSpec(EncryptionSpec encryptionSpec);
@@ -222,8 +229,8 @@ public abstract class MemoryBank extends JsonSerializable {
     /**
      * Setter for encryptionSpec builder.
      *
-     * <p>encryptionSpec: Customer-managed encryption key spec for a Memory Bank. If set, this
-     * Memory Bank and all sub-resources of this Memory Bank will be secured by this key.
+     * <p>encryptionSpec: Optional. Customer-managed encryption key spec for a MemoryBank. If set,
+     * this MemoryBank and all sub-resources of this MemoryBank will be secured by this key.
      */
     @CanIgnoreReturnValue
     public Builder encryptionSpec(EncryptionSpec.Builder encryptionSpecBuilder) {
@@ -238,6 +245,25 @@ public abstract class MemoryBank extends JsonSerializable {
     @CanIgnoreReturnValue
     public Builder clearEncryptionSpec() {
       return encryptionSpec(Optional.empty());
+    }
+
+    /**
+     * Setter for labels.
+     *
+     * <p>labels: Optional. Labels for the Memory Bank. These labels are not propagated to billing
+     * usage records.
+     */
+    @JsonProperty("labels")
+    public abstract Builder labels(Map<String, String> labels);
+
+    @ExcludeFromGeneratedCoverageReport
+    abstract Builder labels(Optional<Map<String, String>> labels);
+
+    /** Clears the value of labels field. */
+    @ExcludeFromGeneratedCoverageReport
+    @CanIgnoreReturnValue
+    public Builder clearLabels() {
+      return labels(Optional.empty());
     }
 
     public abstract MemoryBank build();

@@ -31,22 +31,21 @@ import java.util.Optional;
 @JsonDeserialize(builder = ManagedSemanticMemoryConfigTtlConfig.Builder.class)
 public abstract class ManagedSemanticMemoryConfigTtlConfig extends JsonSerializable {
   /**
-   * The default TTL for memories in the Memory Bank. If not set, TTL will not be applied
-   * automatically. The TTL can be explicitly set by modifying the `expire_time` of each Memory
-   * resource.
+   * Optional. The default TTL duration of the memories in the Memory Bank. This applies to all
+   * operations that create or update a memory.
    */
   @JsonProperty("defaultTtl")
   public abstract Optional<String> defaultTtl();
 
-  /** The granular TTL config for memories. */
+  /** Optional. The granular TTL configuration of the memories in the Memory Bank. */
   @JsonProperty("granularTtlConfig")
   public abstract Optional<ManagedSemanticMemoryConfigTtlConfigGranularTtlConfig>
       granularTtlConfig();
 
   /**
-   * The default TTL for memory revisions in the Memory Bank. If not set, TTL will not be applied
-   * automatically. The TTL can be explicitly set by modifying the `expire_time` of each Memory
-   * resource.
+   * Optional. The default TTL duration of the memory revisions in the Memory Bank. This applies to
+   * all operations that create a memory revision. If not set, a default TTL of 365 days will be
+   * used.
    */
   @JsonProperty("memoryRevisionDefaultTtl")
   public abstract Optional<String> memoryRevisionDefaultTtl();
@@ -75,9 +74,8 @@ public abstract class ManagedSemanticMemoryConfigTtlConfig extends JsonSerializa
     /**
      * Setter for defaultTtl.
      *
-     * <p>defaultTtl: The default TTL for memories in the Memory Bank. If not set, TTL will not be
-     * applied automatically. The TTL can be explicitly set by modifying the `expire_time` of each
-     * Memory resource.
+     * <p>defaultTtl: Optional. The default TTL duration of the memories in the Memory Bank. This
+     * applies to all operations that create or update a memory.
      */
     @JsonProperty("defaultTtl")
     public abstract Builder defaultTtl(String defaultTtl);
@@ -95,7 +93,8 @@ public abstract class ManagedSemanticMemoryConfigTtlConfig extends JsonSerializa
     /**
      * Setter for granularTtlConfig.
      *
-     * <p>granularTtlConfig: The granular TTL config for memories.
+     * <p>granularTtlConfig: Optional. The granular TTL configuration of the memories in the Memory
+     * Bank.
      */
     @JsonProperty("granularTtlConfig")
     public abstract Builder granularTtlConfig(
@@ -104,7 +103,8 @@ public abstract class ManagedSemanticMemoryConfigTtlConfig extends JsonSerializa
     /**
      * Setter for granularTtlConfig builder.
      *
-     * <p>granularTtlConfig: The granular TTL config for memories.
+     * <p>granularTtlConfig: Optional. The granular TTL configuration of the memories in the Memory
+     * Bank.
      */
     @CanIgnoreReturnValue
     public Builder granularTtlConfig(
@@ -126,9 +126,9 @@ public abstract class ManagedSemanticMemoryConfigTtlConfig extends JsonSerializa
     /**
      * Setter for memoryRevisionDefaultTtl.
      *
-     * <p>memoryRevisionDefaultTtl: The default TTL for memory revisions in the Memory Bank. If not
-     * set, TTL will not be applied automatically. The TTL can be explicitly set by modifying the
-     * `expire_time` of each Memory resource.
+     * <p>memoryRevisionDefaultTtl: Optional. The default TTL duration of the memory revisions in
+     * the Memory Bank. This applies to all operations that create a memory revision. If not set, a
+     * default TTL of 365 days will be used.
      */
     @JsonProperty("memoryRevisionDefaultTtl")
     public abstract Builder memoryRevisionDefaultTtl(String memoryRevisionDefaultTtl);

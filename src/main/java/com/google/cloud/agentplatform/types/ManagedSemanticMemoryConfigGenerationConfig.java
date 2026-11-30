@@ -26,19 +26,21 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
-/** The configuration for generating memories. */
+/** Represents configuration for LLMs calls. */
 @AutoValue
 @JsonDeserialize(builder = ManagedSemanticMemoryConfigGenerationConfig.Builder.class)
 public abstract class ManagedSemanticMemoryConfigGenerationConfig extends JsonSerializable {
   /**
-   * The model used to generate memories.
-   *
-   * <p>Format: `projects/{project}/locations/{location}/publishers/google/models/{model}`.
+   * Optional. The model used to generate memories. Format:
+   * `projects/{project}/locations/{location}/publishers/google/models/{model}`.
    */
   @JsonProperty("model")
   public abstract Optional<String> model();
 
-  /** The configuration for triggering memory generation. */
+  /**
+   * Optional. Specifies the default trigger configuration for generating memories using
+   * `IngestEvents`.
+   */
   @JsonProperty("generationTriggerConfig")
   public abstract Optional<MemoryGenerationTriggerConfig> generationTriggerConfig();
 
@@ -66,9 +68,8 @@ public abstract class ManagedSemanticMemoryConfigGenerationConfig extends JsonSe
     /**
      * Setter for model.
      *
-     * <p>model: The model used to generate memories.
-     *
-     * <p>Format: `projects/{project}/locations/{location}/publishers/google/models/{model}`.
+     * <p>model: Optional. The model used to generate memories. Format:
+     * `projects/{project}/locations/{location}/publishers/google/models/{model}`.
      */
     @JsonProperty("model")
     public abstract Builder model(String model);
@@ -86,7 +87,8 @@ public abstract class ManagedSemanticMemoryConfigGenerationConfig extends JsonSe
     /**
      * Setter for generationTriggerConfig.
      *
-     * <p>generationTriggerConfig: The configuration for triggering memory generation.
+     * <p>generationTriggerConfig: Optional. Specifies the default trigger configuration for
+     * generating memories using `IngestEvents`.
      */
     @JsonProperty("generationTriggerConfig")
     public abstract Builder generationTriggerConfig(
@@ -95,7 +97,8 @@ public abstract class ManagedSemanticMemoryConfigGenerationConfig extends JsonSe
     /**
      * Setter for generationTriggerConfig builder.
      *
-     * <p>generationTriggerConfig: The configuration for triggering memory generation.
+     * <p>generationTriggerConfig: Optional. Specifies the default trigger configuration for
+     * generating memories using `IngestEvents`.
      */
     @CanIgnoreReturnValue
     public Builder generationTriggerConfig(

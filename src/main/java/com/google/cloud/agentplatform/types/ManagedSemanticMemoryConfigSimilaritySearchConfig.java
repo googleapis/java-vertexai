@@ -26,12 +26,12 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
-/** The configuration for similarity search. */
+/** Represents configuration for similarity search. */
 @AutoValue
 @JsonDeserialize(builder = ManagedSemanticMemoryConfigSimilaritySearchConfig.Builder.class)
 public abstract class ManagedSemanticMemoryConfigSimilaritySearchConfig extends JsonSerializable {
   /**
-   * The model used to generate embeddings to look up similar memories. Format:
+   * Required. The model used to generate embeddings to look up similar memories. Format:
    * `projects/{project}/locations/{location}/publishers/google/models/{model}`.
    */
   @JsonProperty("embeddingModel")
@@ -61,8 +61,8 @@ public abstract class ManagedSemanticMemoryConfigSimilaritySearchConfig extends 
     /**
      * Setter for embeddingModel.
      *
-     * <p>embeddingModel: The model used to generate embeddings to look up similar memories. Format:
-     * `projects/{project}/locations/{location}/publishers/google/models/{model}`.
+     * <p>embeddingModel: Required. The model used to generate embeddings to look up similar
+     * memories. Format: `projects/{project}/locations/{location}/publishers/google/models/{model}`.
      */
     @JsonProperty("embeddingModel")
     public abstract Builder embeddingModel(String embeddingModel);

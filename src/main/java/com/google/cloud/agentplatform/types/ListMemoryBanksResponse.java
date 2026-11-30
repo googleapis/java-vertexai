@@ -38,6 +38,13 @@ public abstract class ListMemoryBanksResponse extends JsonSerializable {
   @JsonProperty("memoryBanks")
   public abstract Optional<List<MemoryBank>> memoryBanks();
 
+  /**
+   * A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted,
+   * there are no subsequent pages.
+   */
+  @JsonProperty("nextPageToken")
+  public abstract Optional<String> nextPageToken();
+
   /** Instantiates a builder for ListMemoryBanksResponse. */
   @ExcludeFromGeneratedCoverageReport
   public static Builder builder() {
@@ -95,6 +102,25 @@ public abstract class ListMemoryBanksResponse extends JsonSerializable {
     @CanIgnoreReturnValue
     public Builder clearMemoryBanks() {
       return memoryBanks(Optional.empty());
+    }
+
+    /**
+     * Setter for nextPageToken.
+     *
+     * <p>nextPageToken: A token, which can be sent as `page_token` to retrieve the next page. If
+     * this field is omitted, there are no subsequent pages.
+     */
+    @JsonProperty("nextPageToken")
+    public abstract Builder nextPageToken(String nextPageToken);
+
+    @ExcludeFromGeneratedCoverageReport
+    abstract Builder nextPageToken(Optional<String> nextPageToken);
+
+    /** Clears the value of nextPageToken field. */
+    @ExcludeFromGeneratedCoverageReport
+    @CanIgnoreReturnValue
+    public Builder clearNextPageToken() {
+      return nextPageToken(Optional.empty());
     }
 
     public abstract ListMemoryBanksResponse build();
