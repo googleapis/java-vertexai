@@ -26,8 +26,9 @@ import java.util.Objects;
 /**
  * The agent framework to be used for the Agent Engine. The OSS agent framework used to develop the
  * agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index",
- * "custom". If not specified: - If `agent` is specified, the agent framework will be auto-detected.
- * - If `source_packages` is specified, the agent framework will default to "custom".
+ * "custom", "claude-sdk", "openai-sdk". If not specified: - If `agent` is specified, the agent
+ * framework will be auto-detected. - If `source_packages` is specified, the agent framework will
+ * default to "custom".
  */
 public class AgentFramework {
 
@@ -44,6 +45,10 @@ public class AgentFramework {
     LLAMA_INDEX("LLAMA-INDEX"),
 
     CUSTOM,
+
+    CLAUDE_SDK("CLAUDE-SDK"),
+
+    OPENAI_SDK("OPENAI-SDK"),
 
     AGENT_FRAMEWORK_UNSPECIFIED;
     private final String value;

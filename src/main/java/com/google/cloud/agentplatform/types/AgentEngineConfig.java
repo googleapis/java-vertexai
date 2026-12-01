@@ -224,9 +224,9 @@ public abstract class AgentEngineConfig extends JsonSerializable {
   /**
    * The agent framework to be used for the Agent Engine. The OSS agent framework used to develop
    * the agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2",
-   * "llama-index", "custom". If not specified: - If `agent` is specified, the agent framework will
-   * be auto-detected. - If `source_packages` is specified, the agent framework will default to
-   * "custom".
+   * "llama-index", "custom", "claude-sdk", "openai-sdk". If not specified: - If `agent` is
+   * specified, the agent framework will be auto-detected. - If `source_packages` is specified, the
+   * agent framework will default to "custom".
    */
   @JsonProperty("agentFramework")
   public abstract Optional<AgentFramework> agentFramework();
@@ -949,9 +949,9 @@ public abstract class AgentEngineConfig extends JsonSerializable {
      *
      * <p>agentFramework: The agent framework to be used for the Agent Engine. The OSS agent
      * framework used to develop the agent. Currently supported values: "google-adk", "langchain",
-     * "langgraph", "ag2", "llama-index", "custom". If not specified: - If `agent` is specified, the
-     * agent framework will be auto-detected. - If `source_packages` is specified, the agent
-     * framework will default to "custom".
+     * "langgraph", "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk". If not specified: -
+     * If `agent` is specified, the agent framework will be auto-detected. - If `source_packages` is
+     * specified, the agent framework will default to "custom".
      */
     @JsonProperty("agentFramework")
     public abstract Builder agentFramework(AgentFramework agentFramework);
@@ -971,9 +971,9 @@ public abstract class AgentEngineConfig extends JsonSerializable {
      *
      * <p>agentFramework: The agent framework to be used for the Agent Engine. The OSS agent
      * framework used to develop the agent. Currently supported values: "google-adk", "langchain",
-     * "langgraph", "ag2", "llama-index", "custom". If not specified: - If `agent` is specified, the
-     * agent framework will be auto-detected. - If `source_packages` is specified, the agent
-     * framework will default to "custom".
+     * "langgraph", "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk". If not specified: -
+     * If `agent` is specified, the agent framework will be auto-detected. - If `source_packages` is
+     * specified, the agent framework will default to "custom".
      */
     @CanIgnoreReturnValue
     public Builder agentFramework(AgentFramework.Known knownType) {
@@ -985,9 +985,9 @@ public abstract class AgentEngineConfig extends JsonSerializable {
      *
      * <p>agentFramework: The agent framework to be used for the Agent Engine. The OSS agent
      * framework used to develop the agent. Currently supported values: "google-adk", "langchain",
-     * "langgraph", "ag2", "llama-index", "custom". If not specified: - If `agent` is specified, the
-     * agent framework will be auto-detected. - If `source_packages` is specified, the agent
-     * framework will default to "custom".
+     * "langgraph", "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk". If not specified: -
+     * If `agent` is specified, the agent framework will be auto-detected. - If `source_packages` is
+     * specified, the agent framework will default to "custom".
      */
     @CanIgnoreReturnValue
     public Builder agentFramework(String agentFramework) {
