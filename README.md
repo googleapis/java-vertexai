@@ -1,6 +1,6 @@
-# Google Gemini platform SDK for Java
+# Google Gemini Enterprise Agent Platform SDK for Java
 
-> **Note:** Gemini platform was formerly known as
+> **Note:** The Gemini Enterprise Agent Platform was formerly known as
 > Vertex AI.
 
 > **Note:** The `com.google.agentplatform` package and its classes
