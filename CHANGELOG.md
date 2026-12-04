@@ -6,7 +6,7 @@
 ### Features
 
 * Add AI content detection support ([ff8400d](https://github.com/googleapis/java-vertexai/commit/ff8400d9256a9ac63e18342c13eaa80ed5edef46))
-* retry HTTP 529 by default; 529 is raised as a server error, and 429 is still retried ([80bd01b](https://github.com/googleapis/java-vertexai/commit/80bd01b7f97e1d44097bd6724205a2c120856581))
+* retry HTTP 529 by default; 529 is raised as a server error, and 429 is still retried ([80bd01b](https://github.com/googleapis/java-vertexai/commit/80bd01b7f97e1d44097bd6724205a2c120856581)) (this feature is ready after Jan 15 2027)
 * support claude-sdk and openai-sdk as agent_framework values ([016d253](https://github.com/googleapis/java-vertexai/commit/016d253417702f060807ab6c44e455c7fd629ec4))
 * support server-side tool invocations on Gemini Enterprise API ([c0dbd11](https://github.com/googleapis/java-vertexai/commit/c0dbd11090f422f6966795df86b259fcbc3bf604))
 
