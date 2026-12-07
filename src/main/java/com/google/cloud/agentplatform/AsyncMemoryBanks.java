@@ -26,7 +26,10 @@ import com.google.cloud.agentplatform.types.GetMemoryBankOperationConfig;
 import com.google.cloud.agentplatform.types.IngestEventsConfig;
 import com.google.cloud.agentplatform.types.IngestionDirectContentsSource;
 import com.google.cloud.agentplatform.types.ListMemoryBanksConfig;
+import com.google.cloud.agentplatform.types.ListMemoryBanksResponse;
 import com.google.cloud.agentplatform.types.ListReasoningEnginesResponse;
+import com.google.cloud.agentplatform.types.ManagedSemanticMemoryConfig;
+import com.google.cloud.agentplatform.types.MemoryBank;
 import com.google.cloud.agentplatform.types.MemoryBankIngestEventsOperation;
 import com.google.cloud.agentplatform.types.MemoryBankOperation;
 import com.google.cloud.agentplatform.types.MemoryGenerationTriggerConfig;
@@ -157,6 +160,86 @@ public final class AsyncMemoryBanks {
             response -> {
               try (ApiResponse res = response) {
                 return memoryBanks.processResponseForPrivateGetMemoryBankOperation(res, config);
+              }
+            });
+  }
+
+  CompletableFuture<MemoryBankOperation> privateCreateMemoryBank(
+      ManagedSemanticMemoryConfig managedSemanticMemoryConfig, CreateMemoryBankConfig config) {
+
+    BuiltRequest builtRequest =
+        memoryBanks.buildRequestForPrivateCreateMemoryBank(managedSemanticMemoryConfig, config);
+    return this.apiClient
+        .asyncRequest("post", builtRequest.path(), builtRequest.body(), builtRequest.httpOptions())
+        .thenApplyAsync(
+            response -> {
+              try (ApiResponse res = response) {
+                return memoryBanks.processResponseForPrivateCreateMemoryBank(res, config);
+              }
+            });
+  }
+
+  CompletableFuture<MemoryBank> privateGetMemoryBank(String name, GetMemoryBankConfig config) {
+
+    BuiltRequest builtRequest = memoryBanks.buildRequestForPrivateGetMemoryBank(name, config);
+    return this.apiClient
+        .asyncRequest("get", builtRequest.path(), builtRequest.body(), builtRequest.httpOptions())
+        .thenApplyAsync(
+            response -> {
+              try (ApiResponse res = response) {
+                return memoryBanks.processResponseForPrivateGetMemoryBank(res, config);
+              }
+            });
+  }
+
+  CompletableFuture<ListMemoryBanksResponse> privateListMemoryBanks(ListMemoryBanksConfig config) {
+
+    BuiltRequest builtRequest = memoryBanks.buildRequestForPrivateListMemoryBanks(config);
+    return this.apiClient
+        .asyncRequest("get", builtRequest.path(), builtRequest.body(), builtRequest.httpOptions())
+        .thenApplyAsync(
+            response -> {
+              try (ApiResponse res = response) {
+                return memoryBanks.processResponseForPrivateListMemoryBanks(res, config);
+              }
+            });
+  }
+
+  CompletableFuture<MemoryBankOperation> privateUpdateMemoryBank(
+      String name,
+      ManagedSemanticMemoryConfig managedSemanticMemoryConfig,
+      UpdateMemoryBankConfig config) {
+
+    BuiltRequest builtRequest =
+        memoryBanks.buildRequestForPrivateUpdateMemoryBank(
+            name, managedSemanticMemoryConfig, config);
+    return this.apiClient
+        .asyncRequest("patch", builtRequest.path(), builtRequest.body(), builtRequest.httpOptions())
+        .thenApplyAsync(
+            response -> {
+              try (ApiResponse res = response) {
+                return memoryBanks.processResponseForPrivateUpdateMemoryBank(res, config);
+              }
+            });
+  }
+
+  CompletableFuture<MemoryBankIngestEventsOperation> privateIngestMemoryBankEvents(
+      String name,
+      String streamId,
+      IngestionDirectContentsSource directContentsSource,
+      Map<String, String> scope,
+      MemoryGenerationTriggerConfig generationTriggerConfig,
+      IngestEventsConfig config) {
+
+    BuiltRequest builtRequest =
+        memoryBanks.buildRequestForPrivateIngestMemoryBankEvents(
+            name, streamId, directContentsSource, scope, generationTriggerConfig, config);
+    return this.apiClient
+        .asyncRequest("post", builtRequest.path(), builtRequest.body(), builtRequest.httpOptions())
+        .thenApplyAsync(
+            response -> {
+              try (ApiResponse res = response) {
+                return memoryBanks.processResponseForPrivateIngestMemoryBankEvents(res, config);
               }
             });
   }
