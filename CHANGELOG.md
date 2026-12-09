@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.10.0](https://github.com/googleapis/java-vertexai/compare/v0.9.0...v0.10.0) (2026-12-09)
+
+
+### Features
+
+* Add AI content detection support ([ff8400d](https://github.com/googleapis/java-vertexai/commit/ff8400d9256a9ac63e18342c13eaa80ed5edef46))
+* **agentplatform:** Use the top-level Memory Bank API in `client.memory_banks`. ([1c1292b](https://github.com/googleapis/java-vertexai/commit/1c1292b1ccf9a2d8bd57e1de138e13f598db9520))
+* retry HTTP 529 by default; 529 is raised as a server error, and 429 is still retried ([80bd01b](https://github.com/googleapis/java-vertexai/commit/80bd01b7f97e1d44097bd6724205a2c120856581))
+* support claude-sdk and openai-sdk as agent_framework values ([016d253](https://github.com/googleapis/java-vertexai/commit/016d253417702f060807ab6c44e455c7fd629ec4))
+* support server-side tool invocations on Gemini Enterprise API ([c0dbd11](https://github.com/googleapis/java-vertexai/commit/c0dbd11090f422f6966795df86b259fcbc3bf604))
+* update discovery doc ([2277bdb](https://github.com/googleapis/java-vertexai/commit/2277bdbb04fa9830c3de34db9b9c32e9ecd2f6a2))
+
+
+### Documentation
+
+* update Agent Engine secret_env and runtime identity security guidance ([9682a8a](https://github.com/googleapis/java-vertexai/commit/9682a8a2405bf32cca0e7cff55792284689d896e))
+* update the new brand name ([9312fd2](https://github.com/googleapis/java-vertexai/commit/9312fd20d771a909168c2fa60da83c72ba009a9a))
+
 ## [0.9.0](https://github.com/googleapis/java-vertexai/compare/v0.8.0...v0.9.0) (2026-11-16)
 
 
