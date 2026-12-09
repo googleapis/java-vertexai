@@ -28,7 +28,12 @@ import java.util.Optional;
 
 /**
  * Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint
- * that a deployment host should use to keep the container alive based on the probe settings.
+ * that a deployment host should use to keep the container alive based on the probe settings. For
+ * `ContainerSpec` or Dockerfile (`SourceCodeSpec.ImageSpec`) deployments, specify `http_get` (and
+ * optionally `max_seconds`, which defaults to 900 seconds). For managed `AdkApp` (`agent_framework
+ * = "google-adk"`) deployments (or `SourceCodeSpec.ImageSpec` deployments running `AdkApp`), pass
+ * an empty `KeepAliveProbe` (`{}`) to enable the default keep-alive probe with `max_seconds = 3600`
+ * (other managed frameworks do not support the default probe).
  */
 @AutoValue
 @JsonDeserialize(builder = KeepAliveProbe.Builder.class)
@@ -38,8 +43,10 @@ public abstract class KeepAliveProbe extends JsonSerializable {
   public abstract Optional<KeepAliveProbeHttpGet> httpGet();
 
   /**
-   * Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this
-   * probe. Can be a maximum of 3600 seconds (1 hour).
+   * Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe
+   * after the last request completes. Can be between 900 and 3600 seconds (15 minutes to 1 hour).
+   * Defaults to 900 seconds when `http_get` is specified, or 3600 seconds when an empty
+   * `KeepAliveProbe` (`{}`) is used.
    */
   @JsonProperty("maxSeconds")
   public abstract Optional<Integer> maxSeconds();
@@ -94,7 +101,9 @@ public abstract class KeepAliveProbe extends JsonSerializable {
      * Setter for maxSeconds.
      *
      * <p>maxSeconds: Optional. Specifies the maximum duration (in seconds) to keep the instance
-     * alive via this probe. Can be a maximum of 3600 seconds (1 hour).
+     * alive via this probe after the last request completes. Can be between 900 and 3600 seconds
+     * (15 minutes to 1 hour). Defaults to 900 seconds when `http_get` is specified, or 3600 seconds
+     * when an empty `KeepAliveProbe` (`{}`) is used.
      */
     @JsonProperty("maxSeconds")
     public abstract Builder maxSeconds(Integer maxSeconds);

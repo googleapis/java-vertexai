@@ -42,7 +42,8 @@ public abstract class ReasoningEngineSpec extends JsonSerializable {
 
   /**
    * Optional. The OSS agent framework used to develop the agent. Currently supported values:
-   * "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom".
+   * "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom", "claude-sdk",
+   * "openai-sdk".
    */
   @JsonProperty("agentFramework")
   public abstract Optional<String> agentFramework();
@@ -159,7 +160,8 @@ public abstract class ReasoningEngineSpec extends JsonSerializable {
      * Setter for agentFramework.
      *
      * <p>agentFramework: Optional. The OSS agent framework used to develop the agent. Currently
-     * supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom".
+     * supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom",
+     * "claude-sdk", "openai-sdk".
      */
     @JsonProperty("agentFramework")
     public abstract Builder agentFramework(String agentFramework);

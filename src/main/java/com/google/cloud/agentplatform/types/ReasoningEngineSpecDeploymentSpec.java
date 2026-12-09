@@ -111,7 +111,10 @@ public abstract class ReasoningEngineSpecDeploymentSpec extends JsonSerializable
   /**
    * Optional. Specifies the configuration for keep-alive probe. Contains configuration on a
    * specified endpoint that a deployment host should use to keep the container alive based on the
-   * probe settings.
+   * probe settings. Pass an empty message (`{}`) to use the default keep-alive probe (`max_seconds
+   * = 3600`), which is supported for `AdkApp` (`agent_framework = "google-adk"`) deployments.
+   * Custom `http_get` and `max_seconds` settings are only supported when deploying via
+   * `ContainerSpec` or `SourceCodeSpec.ImageSpec`.
    */
   @JsonProperty("keepAliveProbe")
   public abstract Optional<KeepAliveProbe> keepAliveProbe();
@@ -449,7 +452,10 @@ public abstract class ReasoningEngineSpecDeploymentSpec extends JsonSerializable
      *
      * <p>keepAliveProbe: Optional. Specifies the configuration for keep-alive probe. Contains
      * configuration on a specified endpoint that a deployment host should use to keep the container
-     * alive based on the probe settings.
+     * alive based on the probe settings. Pass an empty message (`{}`) to use the default keep-alive
+     * probe (`max_seconds = 3600`), which is supported for `AdkApp` (`agent_framework =
+     * "google-adk"`) deployments. Custom `http_get` and `max_seconds` settings are only supported
+     * when deploying via `ContainerSpec` or `SourceCodeSpec.ImageSpec`.
      */
     @JsonProperty("keepAliveProbe")
     public abstract Builder keepAliveProbe(KeepAliveProbe keepAliveProbe);
@@ -459,7 +465,10 @@ public abstract class ReasoningEngineSpecDeploymentSpec extends JsonSerializable
      *
      * <p>keepAliveProbe: Optional. Specifies the configuration for keep-alive probe. Contains
      * configuration on a specified endpoint that a deployment host should use to keep the container
-     * alive based on the probe settings.
+     * alive based on the probe settings. Pass an empty message (`{}`) to use the default keep-alive
+     * probe (`max_seconds = 3600`), which is supported for `AdkApp` (`agent_framework =
+     * "google-adk"`) deployments. Custom `http_get` and `max_seconds` settings are only supported
+     * when deploying via `ContainerSpec` or `SourceCodeSpec.ImageSpec`.
      */
     @CanIgnoreReturnValue
     public Builder keepAliveProbe(KeepAliveProbe.Builder keepAliveProbeBuilder) {
