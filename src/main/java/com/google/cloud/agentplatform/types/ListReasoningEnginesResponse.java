@@ -39,11 +39,14 @@ public abstract class ListReasoningEnginesResponse extends JsonSerializable {
   @JsonProperty("sdkHttpResponse")
   public abstract Optional<HttpResponse> sdkHttpResponse();
 
-  /** */
+  /**
+   * A token to retrieve the next page of results. Pass to ListReasoningEnginesRequest.page_token to
+   * obtain that page.
+   */
   @JsonProperty("nextPageToken")
   public abstract Optional<String> nextPageToken();
 
-  /** List of agent engines. */
+  /** List of ReasoningEngines in the requested page. */
   @JsonProperty("reasoningEngines")
   public abstract Optional<List<ReasoningEngine>> reasoningEngines();
 
@@ -88,7 +91,8 @@ public abstract class ListReasoningEnginesResponse extends JsonSerializable {
     /**
      * Setter for nextPageToken.
      *
-     * <p>nextPageToken:
+     * <p>nextPageToken: A token to retrieve the next page of results. Pass to
+     * ListReasoningEnginesRequest.page_token to obtain that page.
      */
     @JsonProperty("nextPageToken")
     public abstract Builder nextPageToken(String nextPageToken);
@@ -106,7 +110,7 @@ public abstract class ListReasoningEnginesResponse extends JsonSerializable {
     /**
      * Setter for reasoningEngines.
      *
-     * <p>reasoningEngines: List of agent engines.
+     * <p>reasoningEngines: List of ReasoningEngines in the requested page.
      */
     @JsonProperty("reasoningEngines")
     public abstract Builder reasoningEngines(List<ReasoningEngine> reasoningEngines);
@@ -114,7 +118,7 @@ public abstract class ListReasoningEnginesResponse extends JsonSerializable {
     /**
      * Setter for reasoningEngines.
      *
-     * <p>reasoningEngines: List of agent engines.
+     * <p>reasoningEngines: List of ReasoningEngines in the requested page.
      */
     @CanIgnoreReturnValue
     public Builder reasoningEngines(ReasoningEngine... reasoningEngines) {
@@ -124,7 +128,7 @@ public abstract class ListReasoningEnginesResponse extends JsonSerializable {
     /**
      * Setter for reasoningEngines builder.
      *
-     * <p>reasoningEngines: List of agent engines.
+     * <p>reasoningEngines: List of ReasoningEngines in the requested page.
      */
     @CanIgnoreReturnValue
     public Builder reasoningEngines(ReasoningEngine.Builder... reasoningEnginesBuilders) {

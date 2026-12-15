@@ -39,11 +39,14 @@ public abstract class ListSandboxEnvironmentSnapshotsResponse extends JsonSerial
   @JsonProperty("sdkHttpResponse")
   public abstract Optional<HttpResponse> sdkHttpResponse();
 
-  /** */
+  /**
+   * A token, which can be sent as ListSandboxEnvironmentSnapshotsRequest.page_token to retrieve the
+   * next page. Absence of this field indicates there are no subsequent pages.
+   */
   @JsonProperty("nextPageToken")
   public abstract Optional<String> nextPageToken();
 
-  /** List of sandbox environment snapshots. */
+  /** The SandboxEnvironmentSnapshots matching the request. */
   @JsonProperty("sandboxEnvironmentSnapshots")
   public abstract Optional<List<SandboxEnvironmentSnapshot>> sandboxEnvironmentSnapshots();
 
@@ -89,7 +92,9 @@ public abstract class ListSandboxEnvironmentSnapshotsResponse extends JsonSerial
     /**
      * Setter for nextPageToken.
      *
-     * <p>nextPageToken:
+     * <p>nextPageToken: A token, which can be sent as
+     * ListSandboxEnvironmentSnapshotsRequest.page_token to retrieve the next page. Absence of this
+     * field indicates there are no subsequent pages.
      */
     @JsonProperty("nextPageToken")
     public abstract Builder nextPageToken(String nextPageToken);
@@ -107,7 +112,7 @@ public abstract class ListSandboxEnvironmentSnapshotsResponse extends JsonSerial
     /**
      * Setter for sandboxEnvironmentSnapshots.
      *
-     * <p>sandboxEnvironmentSnapshots: List of sandbox environment snapshots.
+     * <p>sandboxEnvironmentSnapshots: The SandboxEnvironmentSnapshots matching the request.
      */
     @JsonProperty("sandboxEnvironmentSnapshots")
     public abstract Builder sandboxEnvironmentSnapshots(
@@ -116,7 +121,7 @@ public abstract class ListSandboxEnvironmentSnapshotsResponse extends JsonSerial
     /**
      * Setter for sandboxEnvironmentSnapshots.
      *
-     * <p>sandboxEnvironmentSnapshots: List of sandbox environment snapshots.
+     * <p>sandboxEnvironmentSnapshots: The SandboxEnvironmentSnapshots matching the request.
      */
     @CanIgnoreReturnValue
     public Builder sandboxEnvironmentSnapshots(
@@ -127,7 +132,7 @@ public abstract class ListSandboxEnvironmentSnapshotsResponse extends JsonSerial
     /**
      * Setter for sandboxEnvironmentSnapshots builder.
      *
-     * <p>sandboxEnvironmentSnapshots: List of sandbox environment snapshots.
+     * <p>sandboxEnvironmentSnapshots: The SandboxEnvironmentSnapshots matching the request.
      */
     @CanIgnoreReturnValue
     public Builder sandboxEnvironmentSnapshots(

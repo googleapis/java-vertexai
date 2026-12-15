@@ -39,11 +39,14 @@ public abstract class ListMemoriesResponse extends JsonSerializable {
   @JsonProperty("sdkHttpResponse")
   public abstract Optional<HttpResponse> sdkHttpResponse();
 
-  /** */
+  /**
+   * A token to retrieve the next page of results. Pass to ListMemoriesRequest.page_token to obtain
+   * that page.
+   */
   @JsonProperty("nextPageToken")
   public abstract Optional<String> nextPageToken();
 
-  /** List of memories. */
+  /** List of Memories in the requested page. */
   @JsonProperty("memories")
   public abstract Optional<List<Memory>> memories();
 
@@ -86,7 +89,8 @@ public abstract class ListMemoriesResponse extends JsonSerializable {
     /**
      * Setter for nextPageToken.
      *
-     * <p>nextPageToken:
+     * <p>nextPageToken: A token to retrieve the next page of results. Pass to
+     * ListMemoriesRequest.page_token to obtain that page.
      */
     @JsonProperty("nextPageToken")
     public abstract Builder nextPageToken(String nextPageToken);
@@ -104,7 +108,7 @@ public abstract class ListMemoriesResponse extends JsonSerializable {
     /**
      * Setter for memories.
      *
-     * <p>memories: List of memories.
+     * <p>memories: List of Memories in the requested page.
      */
     @JsonProperty("memories")
     public abstract Builder memories(List<Memory> memories);
@@ -112,7 +116,7 @@ public abstract class ListMemoriesResponse extends JsonSerializable {
     /**
      * Setter for memories.
      *
-     * <p>memories: List of memories.
+     * <p>memories: List of Memories in the requested page.
      */
     @CanIgnoreReturnValue
     public Builder memories(Memory... memories) {
@@ -122,7 +126,7 @@ public abstract class ListMemoriesResponse extends JsonSerializable {
     /**
      * Setter for memories builder.
      *
-     * <p>memories: List of memories.
+     * <p>memories: List of Memories in the requested page.
      */
     @CanIgnoreReturnValue
     public Builder memories(Memory.Builder... memoriesBuilders) {

@@ -39,11 +39,14 @@ public abstract class ListMemoryRevisionsResponse extends JsonSerializable {
   @JsonProperty("sdkHttpResponse")
   public abstract Optional<HttpResponse> sdkHttpResponse();
 
-  /** */
+  /**
+   * A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted,
+   * there are no subsequent pages.
+   */
   @JsonProperty("nextPageToken")
   public abstract Optional<String> nextPageToken();
 
-  /** List of memory revisions. */
+  /** The list of Memory Revisions in the request page. */
   @JsonProperty("memoryRevisions")
   public abstract Optional<List<MemoryRevision>> memoryRevisions();
 
@@ -86,7 +89,8 @@ public abstract class ListMemoryRevisionsResponse extends JsonSerializable {
     /**
      * Setter for nextPageToken.
      *
-     * <p>nextPageToken:
+     * <p>nextPageToken: A token, which can be sent as `page_token` to retrieve the next page. If
+     * this field is omitted, there are no subsequent pages.
      */
     @JsonProperty("nextPageToken")
     public abstract Builder nextPageToken(String nextPageToken);
@@ -104,7 +108,7 @@ public abstract class ListMemoryRevisionsResponse extends JsonSerializable {
     /**
      * Setter for memoryRevisions.
      *
-     * <p>memoryRevisions: List of memory revisions.
+     * <p>memoryRevisions: The list of Memory Revisions in the request page.
      */
     @JsonProperty("memoryRevisions")
     public abstract Builder memoryRevisions(List<MemoryRevision> memoryRevisions);
@@ -112,7 +116,7 @@ public abstract class ListMemoryRevisionsResponse extends JsonSerializable {
     /**
      * Setter for memoryRevisions.
      *
-     * <p>memoryRevisions: List of memory revisions.
+     * <p>memoryRevisions: The list of Memory Revisions in the request page.
      */
     @CanIgnoreReturnValue
     public Builder memoryRevisions(MemoryRevision... memoryRevisions) {
@@ -122,7 +126,7 @@ public abstract class ListMemoryRevisionsResponse extends JsonSerializable {
     /**
      * Setter for memoryRevisions builder.
      *
-     * <p>memoryRevisions: List of memory revisions.
+     * <p>memoryRevisions: The list of Memory Revisions in the request page.
      */
     @CanIgnoreReturnValue
     public Builder memoryRevisions(MemoryRevision.Builder... memoryRevisionsBuilders) {

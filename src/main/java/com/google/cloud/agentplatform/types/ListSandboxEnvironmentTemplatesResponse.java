@@ -39,11 +39,14 @@ public abstract class ListSandboxEnvironmentTemplatesResponse extends JsonSerial
   @JsonProperty("sdkHttpResponse")
   public abstract Optional<HttpResponse> sdkHttpResponse();
 
-  /** */
+  /**
+   * A token, which can be sent as ListSandboxEnvironmentTemplatesRequest.page_token to retrieve the
+   * next page. Absence of this field indicates there are no subsequent pages.
+   */
   @JsonProperty("nextPageToken")
   public abstract Optional<String> nextPageToken();
 
-  /** List of sandbox templates. */
+  /** The SandboxEnvironmentTemplates matching the request. */
   @JsonProperty("sandboxEnvironmentTemplates")
   public abstract Optional<List<SandboxEnvironmentTemplate>> sandboxEnvironmentTemplates();
 
@@ -89,7 +92,9 @@ public abstract class ListSandboxEnvironmentTemplatesResponse extends JsonSerial
     /**
      * Setter for nextPageToken.
      *
-     * <p>nextPageToken:
+     * <p>nextPageToken: A token, which can be sent as
+     * ListSandboxEnvironmentTemplatesRequest.page_token to retrieve the next page. Absence of this
+     * field indicates there are no subsequent pages.
      */
     @JsonProperty("nextPageToken")
     public abstract Builder nextPageToken(String nextPageToken);
@@ -107,7 +112,7 @@ public abstract class ListSandboxEnvironmentTemplatesResponse extends JsonSerial
     /**
      * Setter for sandboxEnvironmentTemplates.
      *
-     * <p>sandboxEnvironmentTemplates: List of sandbox templates.
+     * <p>sandboxEnvironmentTemplates: The SandboxEnvironmentTemplates matching the request.
      */
     @JsonProperty("sandboxEnvironmentTemplates")
     public abstract Builder sandboxEnvironmentTemplates(
@@ -116,7 +121,7 @@ public abstract class ListSandboxEnvironmentTemplatesResponse extends JsonSerial
     /**
      * Setter for sandboxEnvironmentTemplates.
      *
-     * <p>sandboxEnvironmentTemplates: List of sandbox templates.
+     * <p>sandboxEnvironmentTemplates: The SandboxEnvironmentTemplates matching the request.
      */
     @CanIgnoreReturnValue
     public Builder sandboxEnvironmentTemplates(
@@ -127,7 +132,7 @@ public abstract class ListSandboxEnvironmentTemplatesResponse extends JsonSerial
     /**
      * Setter for sandboxEnvironmentTemplates builder.
      *
-     * <p>sandboxEnvironmentTemplates: List of sandbox templates.
+     * <p>sandboxEnvironmentTemplates: The SandboxEnvironmentTemplates matching the request.
      */
     @CanIgnoreReturnValue
     public Builder sandboxEnvironmentTemplates(
