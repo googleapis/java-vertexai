@@ -23,7 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.google.common.base.Ascii;
 import java.util.Objects;
 
-/** Categorical likelihood that the content was generated or modified by AI. */
+/** Output only. Categorical likelihood that the content was generated or modified by AI. */
 public class AiGeneratedLikelihood {
 
   /** Enum representing the known values for AiGeneratedLikelihood. */

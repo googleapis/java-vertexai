@@ -48,7 +48,7 @@ public abstract class DetectContentResponse extends JsonSerializable {
 
   /**
    * Output only. Version of the detection pipeline that produced the verdict (for example,
-   * ``ai-content-detection@001``).
+   * `ai-content-detection@001`).
    */
   @JsonProperty("modelVersion")
   public abstract Optional<String> modelVersion();
@@ -175,7 +175,7 @@ public abstract class DetectContentResponse extends JsonSerializable {
      * Setter for modelVersion.
      *
      * <p>modelVersion: Output only. Version of the detection pipeline that produced the verdict
-     * (for example, ``ai-content-detection@001``).
+     * (for example, `ai-content-detection@001`).
      */
     @JsonProperty("modelVersion")
     public abstract Builder modelVersion(String modelVersion);
